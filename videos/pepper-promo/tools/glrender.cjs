@@ -4,7 +4,7 @@
 const { chromium } = require("playwright"); const fs = require("fs");
 (async () => {
   const [mode, page, out, ...rest] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
-  const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const b = await chromium.launch(process.env.GPU ? { headless: true, args: ["--ignore-gpu-blocklist", "--enable-gpu"] } : { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); // GPU=1 on a machine with a real graphics card
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }), errs = [];
   p.on("pageerror", (e) => errs.push(String(e))); p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
   await p.goto("http://localhost:" + (process.env.PORT || 8770) + "/" + page); await p.waitForFunction(() => window.__ready, null, { timeout: 180000 });
