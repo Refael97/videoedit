@@ -124,9 +124,10 @@ function sceneB(t) {
     zeroM.position.set(x, 1.62 + 0.18, ZERO.z); zeroM.rotation.set(0, 0, (lerp(7, 0, e) / 1.5) + wob); zeroM.visible = t > 15.6;
     COIN.forEach((m, i) => { const t0 = 16.8 + i * 0.07, u = t - t0; m.visible = u > 0; if (u <= 0) return; const vx = (i - 3) * 0.9, vy = 3.6 + (i % 3) * 0.6, y = 1.8 + vy * u - 4.9 * u * u;
       m.position.set(ZERO.x + vx * Math.min(u, 0.9), Math.max(0.035, y), ZERO.z + 1.2 + (i % 2) * 0.5); m.rotation.set(u * 9 + i, u * 4, 0); }); }
-  BIG.visible = t > 15.9;
-  // the corridor plates sway
-  PLATES.forEach((p) => { p.m.position.y = p.y + Math.sin(t * 0.8 + p.i * 1.7) * 0.08; p.m.rotation.y = p.ry + Math.sin(t * 0.6 + p.i) * 0.03; });
+  // the corridor rises out of the floor only once the zero beat is over (it used to sit behind "אפס עמלות")
+  const rise = outCubic(seg(t, 17.65, 18.35)); BIG.visible = t > 17.65; BIG.position.y = -14 * (1 - rise);
+  // the corridor plates rise (staggered) and sway
+  PLATES.forEach((p) => { const r = outCubic(seg(t, 17.65 + p.i * 0.08, 18.35 + p.i * 0.08)); p.m.visible = t > 17.65; p.m.position.y = p.y - 9 * (1 - r) + Math.sin(t * 0.8 + p.i * 1.7) * 0.08; p.m.rotation.y = p.ry + Math.sin(t * 0.6 + p.i) * 0.03; });
   // the card slides up out of phone 2 and turns to the camera
   { const up = inOut(seg(t, 25.35, 25.95)), fly = inOut(seg(t, 25.9, 26.65)), base = PHONE2.clone(), p0 = new THREE.Vector3(base.x, 2.4, base.z - 0.02), p1 = new THREE.Vector3(base.x - 0.2, 5.9, base.z - 0.05), p2 = new THREE.Vector3(91.7, 3.05, 1.7);
     const p = up < 1 ? p0.clone().lerp(p1, up) : p1.clone().lerp(p2, fly); card.position.copy(p); card.visible = t > 25.35;
