@@ -117,7 +117,7 @@ function draw(t) {
   // 3. three products: text beside the card, then the card becomes the frame
   const PO = $("po"); let poOp = 0, shade = 0;
   IT.forEach((I) => {
-    const on = t >= I.tIn && t < I.tClose + 1.1, off = 1 - seg(t, I.tOpen - 0.1, I.tOpen + 0.2), back = seg(t, I.tClose + 0.25, I.tClose + 0.55) * (1 - seg(t, I.tClose + 0.75, I.tClose + 1.0)), vis = on ? Math.max(off, back) : 0;
+    const on = t >= I.tIn && t < I.tClose + 1.1, off = 1 - seg(t, I.tOpen - 0.1, I.tOpen + 0.2), back = 0, vis = on ? Math.max(off, back) : 0;
     I.parts.forEach((p, j) => { const k = seg(t, I.tIn + 0.62 + j * 0.1, I.tIn + 1.2 + j * 0.1), e = j === 3 ? spring(k) : outExpo(k); p.style.opacity = Math.min(1, k * 3) * vis; p.style.transform = j === 3 ? "translateY(" + lerp(90, 0, e) + "px) scale(" + lerp(0.7, 1, e) + ")" : "translate3d(" + lerp(70, 0, e) + "px,0,0)"; p.style.filter = k < 1 && j < 3 ? "blur(" + lerp(18, 0, e).toFixed(1) + "px)" : "none"; });
     I.b.textContent = I.num(outExpo(seg(frameT(t), I.tIn + 0.95, I.tIn + 1.55)));
     if (!on) { I.vt.forEach((x) => (x.style.opacity = 0)); I.vb.style.opacity = 0; return; }
