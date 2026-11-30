@@ -1,0 +1,163 @@
+<svg aria-label="לוגו פפר" xmlns="http://www.w3.org/2000/svg" width="282" height="51" viewBox="0 0 282 51" fill="none">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M41.8904 18.6732C41.8904 6.22441 35.5698 0 19.634 0H0V50.1968H16.8099V36.4095H19.634C35.7043 36.4095 41.8904 29.7165 41.8904 18.6732ZM24.5425 18.6732C24.5425 23.4252 23.5339 24.0276 19.634 24.0276H16.8099V12.9843H19.634C23.7356 12.9843 24.5425 13.9213 24.5425 18.6063V18.6732ZM62.3985 36.6772V30.9213H78.2671V18.5394H62.3985V13.7874H81.898L81.6963 0H45.5886V50.1968H82.5704L82.8394 36.6102L62.3985 36.6772ZM128.697 18.6732C128.697 6.22441 122.376 0 106.441 0H86.8065V50.1968H103.616V36.4095H106.441C122.511 36.4095 128.697 29.7165 128.697 18.6732ZM111.349 18.6732C111.349 23.4921 110.206 24.0945 106.441 24.0945H103.616V12.9843H106.441C110.542 12.9843 111.349 13.9213 111.349 18.6063V18.6732ZM174.285 18.6732C174.285 6.22441 168.099 0 152.029 0H132.395V50.1968H149.205V36.4095H152.029C168.099 36.4095 174.285 29.7165 174.285 18.6732ZM156.938 18.6732C156.938 23.4921 155.794 24.0945 152.029 24.0945H149.205V12.9843H152.029C156.131 12.9843 156.938 13.9213 156.938 18.6063V18.6732ZM194.794 36.6772V30.9213H210.662V18.5394H194.794V13.7874H214.293L214.091 0H177.984V50.1968H214.965L215.167 36.6102L194.794 36.6772ZM261.226 16.9331C261.226 5.15354 253.696 0 239.306 0H219.134V50.1968H235.944V34H238.97L245.089 50.1968H264.588L254.502 30.6535C256.776 29.1967 258.605 27.1474 259.79 24.7284C260.976 22.3094 261.472 19.6133 261.226 16.9331ZM243.677 17.5354C243.677 21.8189 242.668 22.3543 239.441 22.3543H236.079V12.9173H239.441C242.803 12.9173 243.677 13.7205 243.677 17.5354ZM281.802 43.5039C281.802 38.685 279.381 35.9409 273.531 35.9409C267.681 35.9409 265.126 38.685 265.126 43.5039C265.126 48.9252 267.681 51 273.531 51C279.381 51 281.802 48.122 281.802 43.5039Z" fill="#FB48C4"/>
+      </svg ></div>
+
+  </div>
+
+  <div class="desktop">
+      <div class="linksMenu main-navigation">
+        
+              <ul  role="navigation" aria-label="תפריט ראשי" >
+            <li>
+        <a href="/#cardcarousel" data-drupal-link-system-path="&lt;front&gt;" class="is-active" aria-current="page">שירותים ומוצרים</a>
+              </li>
+          <li>
+        <a href="/#aboutus" data-drupal-link-system-path="&lt;front&gt;" class="is-active" aria-current="page">מי אנחנו</a>
+              </li>
+          <li>
+        <a href="/#questions" data-drupal-link-system-path="&lt;front&gt;" class="is-active" aria-current="page">שאלות נפוצות</a>
+              </li>
+          <li>
+        <a href="https://www.leumi.co.il/he/Accessibility" target="_blank" class="only_footer">הצהרת נגישות</a>
+              </li>
+          <li>
+        <a href="/Articles" target="_blank" data-drupal-link-system-path="node/14">בלוג</a>
+              </li>
+          <li>
+        <a href="/#marketingbanner" data-drupal-link-system-path="&lt;front&gt;" class="is-active" aria-current="page">הטבות ללקוחותינו</a>
+              </li>
+        <li class="accessability_li">
+      <button aria-haspopup="true" aria-expanded="false" aria-label="אפשרויות נגישות" class="accessability_icon" ></button>
+      <div class="menu-accessability">
+        <div class="menu-accessability-body">
+          <div class="item">
+            <span class="label">היפוך צבעים</span>
+            <button class="toggle-switch invertColors" aria-pressed="false" aria-label="שנה צבע לניגודיות גבוהה">
+              <span class="knob"></span>
+            </button>
+          </div>
+          <div class="item">
+            <span class="label">עצירת נגן</span>
+            <button class="toggle-switch stoppingPlayer" aria-pressed="false" aria-label="עצירת אנימציה">
+              <span class="knob"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+    
+
+
+
+      </div>
+      <div class="header_logo" ><img src="/themes/custom/pepper/images/logo.png" aria-label="לוגו פפר"></div>
+      <div class="linksMenu open-account-desktop">
+          <a class="open-account"   href="https://pepperbanking.onelink.me/cYhf?af_xp=custom&pid=PepperWebsite&c=pepper_website_upper_btn&af_dp=https://www.pepper.co.il%2Fdl%2F304&af_web_dp=https://www.pepper.co.il/" target="_blank">פתיחת חשבון</a>
+      </div>
+  </div>
+ </div>
+
+
+
+  </header>
+  
+  <main role="main" id="main-container">
+    <a id="main-content" tabindex="-1"></a>    <div class="layout-content">
+        <div>
+    <div data-drupal-messages-fallback class="hidden"></div><div id="block-pepper-content">
+  
+    
+        <div class="floating_btn">
+  <a class="open-account" href="https://pepperbanking.onelink.me/cYhf?af_xp=custom&pid=PepperWebsite&c=pepper_website_upper_btn&af_dp=https://www.pepper.co.il%2Fdl%2F304&af_web_dp=https://www.pepper.co.il/"
+     target="_blank">פתיחת חשבון</a>
+</div>
+<div>
+  <div class="node-page-container">
+    <div >
+      <div class="node-home-page">
+                <div class="node-page-components hero">
+          <div class="hero_section">
+  <div class="image-silder">
+                
+                
+        <div class="img" >
+          <picture aria-hidden="true">
+            <source media="(max-width: 820px)" srcset="/pepper/s3fs-public/mainBanner/1girlwithhandmobile.webp">
+            <source media="(min-width: 821px)" srcset="/pepper/s3fs-public/mainBanner/1girlwithhandweb.webp" >
+            <img src="" loading="eager"
+                 width="100%"
+                 height="100%"
+            />
+          </picture>
+        </div>
+
+                      
+                
+        <div class="img" >
+          <picture aria-hidden="true">
+            <source media="(max-width: 820px)" srcset="/pepper/s3fs-public/mainBanner/2boywithdog%20mobile.webp">
+            <source media="(min-width: 821px)" srcset="/pepper/s3fs-public/mainBanner/2boywithdogdesktop.webp" >
+            <img src="" loading="lazy"
+                 width="100%"
+                 height="100%"
+            />
+          </picture>
+        </div>
+
+                      
+                
+        <div class="img" >
+          <picture aria-hidden="true">
+            <source media="(max-width: 820px)" srcset="/pepper/s3fs-public/mainBanner/3couple%20eating%20mobile%20finalll.webp">
+            <source media="(min-width: 821px)" srcset="/pepper/s3fs-public/mainBanner/3couple%20final%205.webp" >
+            <img src="" loading="lazy"
+                 width="100%"
+                 height="100%"
+            />
+          </picture>
+        </div>
+
+                      
+                
+        <div class="img" >
+          <picture aria-hidden="true">
+            <source media="(max-width: 820px)" srcset="/pepper/s3fs-public/mainBanner/4kids%20with%20phones%20mobile%20.webp">
+            <source media="(min-width: 821px)" srcset="/pepper/s3fs-public/mainBanner/4kids%20with%20phones%20web%20finalll.webp" >
+            <img src="" loading="lazy"
+                 width="100%"
+                 height="100%"
+            />
+          </picture>
+        </div>
+
+                      
+                
+        <div class="img" >
+          <picture aria-hidden="true">
+            <source media="(max-width: 820px)" srcset="/pepper/s3fs-public/mainBanner/5man%20in%20market%20mobile%202.webp">
+            <source media="(min-width: 821px)" srcset="/pepper/s3fs-public/mainBanner/5man%20in%20market%20web%202%20.webp" >
+            <img src="" loading="lazy"
+                 width="100%"
+                 height="100%"
+            />
+          </picture>
+        </div>
+
+                      
+                
+        <div class="img" >
+          <picture aria-hidden="true">
+            <source media="(max-width: 820px)" srcset="/pepper/s3fs-public/mainBanner/6girl%20with%20phone%20mobile%20final%20.webp">
+            <source media="(min-width: 821px)" srcset="/pepper/s3fs-public/mainBanner/6girl%20with%20phone%20web%20.webp" >
+            <img src="" loading="lazy"
+                 width="100%"
+                 height="100%"
+            />
+          </picture>
+        </div>
+
+            </div>
+  <div class="pepper_main_logo" role="img" aria-label="לוגו PEPPER by leumi" ><svg xmlns="http://www.w3.org/2000/svg" width="1840" height="333" viewBox="0 0 1840 333" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M273.519 121.925C273.519 40.6417 232.25 0 128.199 0H0V327.756H109.759V237.732H128.199C233.128 237.732 273.519 194.031 273.519 121.925ZM160.248 121.925C160.248 152.953 153.663 156.886 128.199 156.886H109.759V84.7795H128.199C154.98 84.7795 160.248 90.8976 160.248 121.488V121.925ZM407.425 239.48V201.898H511.038V121.051H407.425V90.0236H534.746L533.429 0H297.666V327.756H539.136L540.892 239.043L407.425 239.48ZM840.315 121.925C840.315 40.6417 799.046 0 694.994 0H566.796V327.756H676.555V237.732H694.994C799.924 237.732 840.315 194.031 840.315 121.925ZM727.044 121.925C727.044 153.39 719.58 157.323 694.994 157.323H676.555V84.7795H694.994C721.775 84.7795 727.044 90.8976 727.044 121.488V121.925ZM1137.98 121.925C1137.98 40.6417 1097.59 0 992.66 0H864.462V327.756H974.221V237.732H992.66C1097.59 237.732 1137.98 194.031 1137.98 121.925ZM1024.71 121.925C1024.71 153.39 1017.25 157.323 992.66 157.323H974.221V84.7795H992.66C1019.44 84.7795 1024.71 90.8976 1024.71 121.488V121.925ZM1271.89 239.48V201.898H1375.5V121.051H1271.89V90.0236H1399.21L1397.89 0H1162.13V327.756H1403.6L1404.92 239.043L1271.89 239.48ZM1705.65 110.563C1705.65 33.6496 1656.48 0 1562.53 0H1430.82V327.756H1540.58V222H1560.33L1600.29 327.756H1727.61L1661.75 200.15C1676.6 190.637 1688.54 177.256 1696.28 161.462C1704.02 145.668 1707.26 128.064 1705.65 110.563ZM1591.07 114.496C1591.07 142.465 1584.48 145.961 1563.41 145.961H1541.46V84.3425H1563.41C1585.36 84.3425 1591.07 89.5866 1591.07 114.496ZM1840 284.055C1840 252.591 1824.19 234.673 1786 234.673C1747.8 234.673 1731.12 252.591 1731.12 284.055C1731.12 319.453 1747.8 333 1786 333C1824.19 333 1840 314.209 1840 284.055Z" fill="#FB48C4"/>
+    </svg>

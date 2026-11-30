@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      @font-face { font-family: "Heebo"; font-weight: 300; src: url("assets/fonts/heebo-hebrew-300.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 300; src: url("assets/fonts/heebo-latin-300.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 400; src: url("assets/fonts/heebo-hebrew-400.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 400; src: url("assets/fonts/heebo-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 700; src: url("assets/fonts/heebo-hebrew-700.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 700; src: url("assets/fonts/heebo-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 900; src: url("assets/fonts/heebo-hebrew-900.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 900; src: url("assets/fonts/heebo-latin-900.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      :root { --pk: #fb48c4; --pale: #ffe7f7; --lime: #c8fb00; --ink: #161616; --dark: #303030; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fbf1f7; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Heebo", sans-serif; color: var(--ink); direction: rtl; background: #fbf1f7; }
+      #root > div, #root > svg, #root > img { position: absolute; }
+      .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+      #bg { inset: 0; overflow: hidden; } #bg i { position: absolute; border-radius: 50%; filter: blur(130px); }
+      .sh3 { box-shadow: 0 2px 4px rgba(60, 10, 45, 0.16), 0 18px 34px rgba(60, 10, 45, 0.16), 0 60px 110px rgba(60, 10, 45, 0.2), inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+
+      /* stage: product cards and photos floating in one 3D space */
+      #cam { inset: 0; perspective: 1600px; overflow: hidden; } #w { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+      .o { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+      .pc { width: 300px; height: 348px; margin: -174px 0 0 -150px; border-radius: 32px; overflow: hidden; background: #fff; } .pc img { width: 100%; height: 100%; display: block; }
+      .pcn { position: absolute; left: -200px; width: 400px; top: 196px; text-align: center; font-size: 30px; font-weight: 700; white-space: nowrap; }
+      .fp { border-radius: 30px; overflow: hidden; } .fp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #hl { right: 130px; top: 150px; width: 1300px; text-align: right; font-size: 118px; font-weight: 900; line-height: 1.1; } #hl span { display: inline-block; }
+      #hl em { font-style: normal; color: var(--pk); }
+      .it { position: absolute; right: 150px; top: 236px; width: 860px; text-align: right; }
+      .it .lab { font-size: 27px; font-weight: 700; letter-spacing: 4px; color: var(--pk); direction: ltr; text-align: right; }
+      .it .nm { font-size: 132px; font-weight: 900; line-height: 1.12; margin-top: 6px; white-space: nowrap; }
+      .it .ln { font-size: 42px; font-weight: 400; color: #3b3b3b; margin-top: 14px; white-space: nowrap; }
+      .it .nr { margin-top: 44px; display: inline-flex; align-items: center; gap: 28px; padding: 22px 40px 22px 34px; border-radius: 34px; background: #fff; direction: rtl; }
+      .it .nr b { font-size: 112px; font-weight: 900; color: var(--pk); line-height: 1; direction: ltr; unicode-bidi: isolate; min-width: 150px; text-align: center; }
+      .it .nr span { font-size: 38px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+
+      /* portal: the card becomes the frame */
+      #po { left: 0; top: 0; overflow: hidden; opacity: 0; transform-origin: 0 0; } #po img { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; }
+      #shade { inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0, rgba(0, 0, 0, 0.18) 42%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0.6) 100%); }
+      .vt { position: absolute; right: 140px; top: 130px; color: #fff; font-size: 196px; font-weight: 900; line-height: 1.04; text-align: right; text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45); } .vt span { display: inline-block; opacity: 0; } .vt b { color: var(--lime); }
+      .vb { position: absolute; left: 140px; bottom: 96px; padding: 26px 44px; border-radius: 34px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(26px); border: 1.5px solid rgba(255, 255, 255, 0.5); color: #fff; opacity: 0; text-align: right; }
+      .vb .a { font-size: 34px; font-weight: 400; } .vb .b { font-size: 52px; font-weight: 900; margin-top: 2px; white-space: nowrap; }
+
+      /* carousel on full brand pink */
+      #mg { inset: 0; background: var(--pk); clip-path: circle(0px at 960px 540px); }
+      #car { inset: 0; perspective: 1500px; opacity: 0; } #ring { position: absolute; left: 960px; top: 610px; width: 0; height: 0; transform-style: preserve-3d; }
+      .rc { position: absolute; width: 600px; height: 338px; margin: -169px 0 0 -300px; border-radius: 34px; overflow: hidden; box-shadow: 0 30px 80px rgba(70, 0, 50, 0.45), inset 0 0 0 1.5px rgba(255, 255, 255, 0.5); } .rc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #cline { left: 0; right: 0; top: 96px; text-align: center; color: #fff; font-size: 104px; font-weight: 900; } #cline span { display: inline-block; opacity: 0; }
+      #cp { left: 0; top: 0; overflow: hidden; opacity: 0; } #cp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      /* detail space */
+      #cam3 { inset: 0; perspective: 1600px; overflow: hidden; opacity: 0; } #w3 { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+      .o3 { position: absolute; left: 0; top: 0; }
+      .ph { border-radius: 34px; overflow: hidden; } .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ph u { position: absolute; left: 22px; bottom: 20px; text-decoration: none; direction: ltr; font-size: 24px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.5); padding: 6px 16px; border-radius: 20px; }
+      .tt { text-align: right; white-space: nowrap; } .tt small { display: block; font-size: 30px; font-weight: 900; letter-spacing: 5px; color: var(--pk); direction: ltr; text-align: right; } .tt h1 { margin: 6px 0 0; font-size: 96px; font-weight: 900; line-height: 1.1; } .tt h1 em { font-style: normal; color: var(--pk); } .tt p { margin: 16px 0 0; font-size: 42px; font-weight: 400; color: #3b3b3b; }
+      .h2 { font-size: 84px; font-weight: 900; white-space: nowrap; text-align: center; }
+      .chip { white-space: nowrap; font-size: 44px; font-weight: 700; padding: 20px 44px; border-radius: 60px; background: #fff; }
+      .chip.k { background: var(--ink); color: #fff; } .chip.p { background: var(--pk); color: #fff; } .chip.l { background: var(--lime); }
+      .chat { border-radius: 44px; background: var(--dark); color: #fff; text-align: center; } .chat b { display: block; font-size: 230px; font-weight: 900; line-height: 1; padding-top: 44px; color: var(--lime); direction: ltr; } .chat p { margin: 8px 0 0; font-size: 46px; font-weight: 700; } .chat > span { display: block; font-size: 36px; font-weight: 300; color: #ddd; }
+      .tile { border-radius: 30px; overflow: hidden; background: #fff; } .tile img { width: 100%; height: 100%; display: block; }
+      .cta { border-radius: 48px; background: #fff; text-align: center; } .cta h3 { margin: 0; padding-top: 44px; font-size: 92px; font-weight: 900; } .cta .row { display: flex; justify-content: center; gap: 22px; margin-top: 26px; }
+      .cta .cell { width: 230px; padding: 22px 0; border-radius: 28px; background: #f6eef3; } .cta .cell b { display: block; font-size: 58px; font-weight: 900; color: var(--pk); line-height: 1.1; } .cta .cell span { font-size: 28px; font-weight: 700; }
+      #btn { margin: 34px auto 0; width: 520px; height: 108px; border-radius: 54px; background: var(--pk); color: #fff; font-size: 50px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+
+      /* opening the account */
+      #bc { left: 0; top: 0; background: var(--pk); overflow: hidden; opacity: 0; color: #fff; }
+      #bcx { position: absolute; left: 0; top: 0; width: 820px; height: 760px; text-align: right; }
+      #bcx h4 { margin: 0; position: absolute; right: 64px; top: 54px; font-size: 68px; font-weight: 900; white-space: nowrap; }
+      .ck { position: absolute; right: 64px; left: 64px; height: 92px; border-radius: 26px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; gap: 22px; padding: 0 26px; box-sizing: border-box; font-size: 42px; font-weight: 700; white-space: nowrap; }
+      .ck i { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; } .ck svg { width: 32px; height: 32px; }
+      #cf { position: absolute; left: 64px; right: 64px; top: 620px; height: 100px; border-radius: 50px; background: var(--lime); color: var(--ink); font-size: 44px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+      #spin { position: absolute; left: 330px; top: 250px; width: 160px; height: 160px; border-radius: 50%; border: 14px solid rgba(255, 255, 255, 0.28); border-top-color: #fff; box-sizing: border-box; opacity: 0; }
+      #ok { position: absolute; left: 310px; top: 190px; width: 200px; height: 200px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; opacity: 0; } #ok svg { width: 120px; height: 120px; }
+      #okt { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font-size: 96px; font-weight: 900; opacity: 0; white-space: nowrap; } #oks { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 44px; font-weight: 400; opacity: 0; white-space: nowrap; }
+
+      /* logo */
+      #lp { inset: 0; perspective: 1400px; pointer-events: none; } #rings { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; } #rings i { position: absolute; border-radius: 50%; border: 2.5px solid var(--pk); opacity: 0; }
+      #logo { left: 410px; top: 440px; width: 1100px; height: 199px; overflow: visible; } #logo path { fill: var(--pk); stroke: var(--pk); fill-rule: evenodd; stroke-width: 5; stroke-linejoin: round; fill-opacity: 0; opacity: 0; }
+      #slog { left: 0; right: 0; top: 700px; text-align: center; font-size: 62px; font-weight: 900; } #slog span { display: inline-block; opacity: 0; }
+      #cred { left: 0; right: 0; bottom: 64px; text-align: center; font-size: 27px; font-weight: 400; color: #5a4a55; opacity: 0; } #cred b { font-weight: 700; color: var(--ink); }
+      #cur { left: 0; top: 0; width: 56px; height: 56px; opacity: 0; filter: drop-shadow(0 8px 12px rgba(40, 0, 30, 0.4)); }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="bg"><i id="b1"></i><i id="b2"></i></div>
+      <div id="cam"><div id="w"></div></div>
+      <div id="hl"><span>כל</span> <span>מה</span> <span>שצריך</span> <span>מבנק,</span><br /><span><em>רק</em></span> <span><em>בפשוט</em></span> <span><em>יותר</em></span></div>
+      <div id="items" style="inset: 0"></div>
+      <div id="po"><img id="poi" src="assets/img/p2.jpg" /></div>
+      <div id="shade"></div>
+      <div id="vts" style="inset: 0"></div>
+      <div id="mg"></div>
+      <div id="car"><div id="ring"></div></div>
+      <div id="cline"><span>הגיע</span> <span>הזמן</span> <span>להבין</span> <span>בכסף</span> <span>שלך</span></div>
+      <div id="cam3"><div id="w3"></div></div>
+      <div id="cp"><img src="assets/img/p6.jpg" /></div>
+      <div id="bc"><div id="bcx">
+        <h4>מה צריך כדי להצטרף?</h4>
+        <div id="cf">פתיחת חשבון באפליקציה</div>
+        <div id="spin"></div><div id="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        <div id="okt">החשבון נפתח.</div><div id="oks">ברוכים הבאים ל־<span class="ltr">PEPPER</span></div>
+      </div></div>
+      <div id="lp"><div id="rings"></div></div>
+      <svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 333"></svg>
+      <div id="slog"><span>כל</span> <span>מה</span> <span>שצריך</span> <span>מבנק,</span> <span>רק</span> <span>בפשוט</span> <span>יותר</span></div>
+      <div id="cred">ספק אד · נוצר על ידי <b>רפאל לוי</b> · <span class="ltr">@refaelleviii</span> · לא פרסומת רשמית של <span class="ltr">PEPPER</span></div>
+      <svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 9.2-6.6 1.5L9 19z" fill="#161616" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" /></svg>
+    </div>
+    <script src="assets/img/logo_paths.js"></script>
+    <script src="promo.js"></script>
+  </body>
+</html>
