@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      @font-face { font-family: "Heebo"; font-weight: 300; src: url("assets/fonts/heebo-hebrew-300.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 300; src: url("assets/fonts/heebo-latin-300.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 400; src: url("assets/fonts/heebo-hebrew-400.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 400; src: url("assets/fonts/heebo-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Heebo"; font-weight: 700; src: url("assets/fonts/heebo-hebrew-700.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
+      @font-face { font-family: "Heebo"; font-weight: 700; src: url("assets/fonts/heebo-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Frank"; font-weight: 700; src: url("assets/fonts/frank-ruhl-libre-hebrew-700-normal.woff2") format("woff2"); }
+      /* an investor slide: flat paper, charcoal ink, one deep green; hairlines instead of cards; nothing bounces */
+      :root { --paper: #f6f4ee; --ink: #1c232b; --mut: #7b8087; --line: rgba(28, 35, 43, 0.22); --c: #24513f; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); font-family: "Heebo", sans-serif; color: var(--ink); direction: rtl; }
+      #root > div { position: absolute; }
+      .m { overflow: hidden; } .m > div { will-change: transform; }
+      #hd { right: 140px; top: 78px; font-size: 24px; font-weight: 400; letter-spacing: 1px; color: var(--mut); white-space: nowrap; } #hd b { font-weight: 700; color: var(--ink); }
+      #pg { left: 140px; top: 78px; font-size: 24px; font-weight: 400; letter-spacing: 2px; color: var(--mut); direction: ltr; }
+      #r1 { left: 140px; right: 140px; top: 132px; height: 1.5px; background: var(--line); transform-origin: 100% 50%; }
+      #r2 { left: 140px; right: 140px; top: 948px; height: 1.5px; background: var(--line); transform-origin: 100% 50%; }
+      #ft { right: 140px; top: 972px; font-size: 22px; font-weight: 400; color: var(--mut); white-space: nowrap; }
+      #lab { right: 140px; top: 212px; font-size: 26px; font-weight: 700; letter-spacing: 6px; color: var(--c); white-space: nowrap; }
+      #h { right: 140px; top: 262px; width: 1000px; text-align: right; font-family: "Frank", "Heebo", serif; font-weight: 700; font-size: 132px; line-height: 1.16; white-space: nowrap; }
+      #p { right: 140px; top: 446px; width: 900px; text-align: right; font-size: 38px; font-weight: 300; line-height: 1.5; color: #353d46; }
+      #img { left: 140px; top: 212px; width: 520px; height: 664px; overflow: hidden; background: #e7e3da; }
+      #img i { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(28, 35, 43, 0.045) 0 2px, transparent 2px 22px); }
+      #img span { position: absolute; left: 0; right: 0; top: 312px; text-align: center; font-size: 24px; font-weight: 400; letter-spacing: 2px; color: var(--mut); }
+      #cap { left: 140px; top: 892px; font-size: 22px; font-weight: 400; color: var(--mut); white-space: nowrap; }
+      .f { top: 640px; width: 300px; text-align: right; }
+      .f .n { font-size: 148px; font-weight: 300; line-height: 1; color: var(--ink); direction: ltr; unicode-bidi: isolate; text-align: right; letter-spacing: -2px; }
+      .f .t { margin-top: 14px; font-size: 30px; font-weight: 400; color: #353d46; white-space: nowrap; }
+      .f .s { margin-top: 4px; font-size: 21px; font-weight: 400; color: var(--mut); white-space: nowrap; }
+      .v { top: 648px; width: 1.5px; height: 228px; background: var(--line); transform-origin: 50% 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="hd"><b>סתיו כספי</b>  ·  תכנית למרכז קהילתי בחולון</div>
+      <div id="pg">01 / 07</div>
+      <div id="r1"></div>
+      <div id="img"><i></i><span>מקום לתמונה</span></div>
+      <div id="cap"></div>
+      <div id="lab">מי אני</div>
+      <div id="h" class="m"><div>סתיו כספי</div></div>
+      <div id="p">יליד חולון, מכיר את הקהילה מקרוב.<br />שמונה שנים בענף בתי הקפה, מתוכן שלוש כבעלים של סניף.</div>
+      <div class="f" id="f1" style="right: 140px"><div class="n">0</div><div class="t">שנות ניסיון בענף</div></div>
+      <div class="v" id="v1" style="right: 482px"></div>
+      <div class="f" id="f2" style="right: 524px"><div class="n">0</div><div class="t">שנים כבעלים של סניף</div></div>
+      <div class="v" id="v2" style="right: 866px"></div>
+      <div class="f" id="f3" style="right: 908px"><div class="n">0</div><div class="t">לקוחות ביום</div><div class="s">נתון לדוגמה</div></div>
+      <div id="r2"></div>
+      <div id="ft">הנתונים בשקף זה להמחשה בלבד</div>
+    </div>
+    <script>
+      // 5 s investor-slide sketch ("who I am"): flat, quiet, everything eases in once and rests. One draw(t).
+      const DUR = 5;
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (t, a, b) => clamp((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+      const out = (k) => 1 - Math.pow(1 - k, 4), io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      const $ = (id) => document.getElementById(id), frameT = (t) => Math.floor(t * 60 + 1e-6) / 60;
+      const fade = (el, t, t0, d = 0.8, dy = 14) => { const k = out(seg(t, t0, t0 + d)); el.style.opacity = k; el.style.transform = "translateY(" + lerp(dy, 0, k) + "px)"; };
+      const F = [["f1", 8, 2.0], ["f2", 3, 2.3], ["f3", 420, 2.6]].map(([id, v, t0]) => ({ el: $(id), n: $(id).querySelector(".n"), v, t0 }));
+      function draw(t) {
+        t = clamp(t, 0, DUR);
+        $("r1").style.transform = "scaleX(" + io(seg(t, 0.1, 1.2)) + ")"; $("hd").style.opacity = out(seg(t, 0.3, 1.0)); $("pg").style.opacity = out(seg(t, 0.3, 1.0));
+        // the picture frame wipes open from the right and settles
+        const ik = io(seg(t, 0.4, 1.7)); $("img").style.clipPath = "inset(0 0 0 " + ((1 - ik) * 100).toFixed(2) + "%)"; $("img").firstElementChild.style.transform = "scale(" + lerp(1.06, 1, ik) + ")"; $("img").lastElementChild.style.opacity = out(seg(t, 1.5, 2.2));
+        fade($("lab"), t, 0.6, 0.8, 10);
+        const hk = out(seg(t, 0.8, 1.8)); $("h").firstElementChild.style.transform = "translateY(" + lerp(105, 0, hk) + "%)";
+        fade($("p"), t, 1.35, 0.9);
+        ["v1", "v2"].forEach((id, i) => { $(id).style.transform = "scaleY(" + io(seg(t, 2.1 + i * 0.3, 3.0 + i * 0.3)) + ")"; });
+        F.forEach((f) => { fade(f.el, t, f.t0, 0.9); f.n.textContent = Math.round(f.v * out(seg(frameT(t), f.t0 + 0.05, f.t0 + 1.25))); });
+        $("r2").style.transform = "scaleX(" + io(seg(t, 3.0, 4.0)) + ")"; $("ft").style.opacity = out(seg(t, 3.5, 4.2));
+      }
+      window.__draw = draw;
+      Promise.all([document.fonts.ready, ...[...document.fonts].map((f) => f.load().catch(() => 0))]).then(() => { draw(0); window.__ready = true; });
+    </script>
+  </body>
+</html>
