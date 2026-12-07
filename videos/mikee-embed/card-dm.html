@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mikee — כרטיס הודעה עם כפתור (דף הדגמה)</title>
+    <style>
+      /* דף ההדגמה בלבד. את החלק הזה לא מעתיקים לאתר. */
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fdfbf9; }
+      .demo-wrap { width: min(92vw, 360px); }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrap">
+
+      <!-- ====================== להעתיק מכאן ====================== -->
+      <div class="mkc mkc-d" role="img" aria-label="הדגמה: הודעה פרטית עם כפתור, לחיצה אחת, המדריך נשלח והלקוח מודה">
+        <div class="mkc-in">
+          <span class="mkc-tag">לשלוח</span>
+          <h3 class="mkc-h">לחיצה אחת. המדריך אצלו.</h3>
+          <p class="mkc-p">הודעה פרטית עם כפתור. ברגע שלוחצים, הקישור נשלח.</p>
+          <div class="mkc-box">
+            <div class="mkc-chat"><div class="mkc-col">
+              <div class="mkc-b mkc-b1"><span>ראיתי שכתבת 'אני' 🙌 המדריך המלא מחכה לך.</span><div class="mkc-btn">שלח את המדריך<i class="mkc-tap"></i></div></div>
+              <div class="mkc-u mkc-c1"><i class="mkc-av">נ</i><span>שלח את המדריך</span></div>
+              <div class="mkc-b mkc-b2"><span>מעולה, הנה זה 🎬</span><div class="mkc-btn">למדריך המלא</div></div>
+              <div class="mkc-u mkc-c2"><i class="mkc-av">נ</i><span>תודה רבה! 🙏</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <style>
+        .mkc { position: relative; width: 100%; aspect-ratio: 360 / 480; container-type: inline-size; overflow: hidden; border-radius: 28px; direction: rtl; text-align: right;
+          font-family: "Heebo Variable", "Heebo", "Inter Variable", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #141413; line-height: 1.5; -webkit-font-smoothing: antialiased; user-select: none; }
+        .mkc *, .mkc *::before, .mkc *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        .mkc-in { position: absolute; inset: 0; padding: 1.75em; font-size: 4.444cqw; } /* 16px ברוחב 360px; הכול מתכווץ יחד */
+        .mkc-tag { display: inline-block; padding: 0.28em 0.95em; border-radius: 2em; background: #141413; color: #fff; font-size: 0.8em; font-weight: 800; }
+        .mkc-h { margin-top: 0.42em; font-size: 1.86em; line-height: 1.14; font-weight: 900; letter-spacing: 0; }
+        .mkc-p { margin-top: 0.6em; font-size: 0.98em; line-height: 1.5; color: #3a3936; }
+        .mkc-box { position: absolute; left: 1.75em; right: 1.75em; bottom: 1.75em; height: 13.2em; border-radius: 1.25em; background: #fff; overflow: hidden; }
+        .mkc-av { flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+        .mkc-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+        @media (prefers-reduced-motion: reduce) { .mkc *, .mkc *::before, .mkc *::after { animation: none !important; } }
+
+        .mkc-d { background: #ede3f2; }
+        .mkc-d .mkc-chat { position: absolute; left: 0.8em; right: 0.8em; top: 0.8em; height: 11.6em; overflow: hidden; }
+        .mkc-d .mkc-col { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-4.95em); animation: mkc-d-scroll 12.0s linear infinite; }
+        .mkc-d .mkc-b { position: absolute; right: 0; width: 80%; padding: 0.6em 0.75em; border-radius: 1.1em; background: #f1f0f3; }
+        .mkc-d .mkc-b span { display: block; font-size: 0.88em; line-height: 1.45; }
+        .mkc-d .mkc-btn { position: relative; margin-top: 0.45em; height: 1.95em; border-radius: 0.6em; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.86em; font-weight: 700; }
+        .mkc-d .mkc-u { position: absolute; left: 0; display: flex; flex-direction: row-reverse; align-items: center; gap: 0.45em; }
+        .mkc-d .mkc-u .mkc-av { width: 1.6em; height: 1.6em; font-size: 0.85em; background: #6f8fd9; } .mkc-d .mkc-u span { padding: 0.4em 0.85em; border-radius: 1.1em; background: #f1f0f3; font-size: 0.9em; white-space: nowrap; }
+        .mkc-d .mkc-tap { position: absolute; left: 50%; top: 50%; width: 2.2em; height: 2.2em; margin: -1.1em 0 0 -1.1em; border-radius: 50%; background: rgba(20, 20, 19, 0.16); border: 2px solid rgba(20, 20, 19, 0.5); opacity: 0; }
+        .mkc-d .mkc-b1 { top: 0; animation: mkc-d-b1 12.0s linear infinite; } .mkc-d .mkc-c1 { top: 6.6em; animation: mkc-d-c1 12.0s linear infinite; }
+        .mkc-d .mkc-b2 { top: 9.2em; animation: mkc-d-b2 12.0s linear infinite; } .mkc-d .mkc-c2 { top: 14.45em; animation: mkc-d-c2 12.0s linear infinite; }
+        .mkc-d .mkc-b1 .mkc-btn { animation: mkc-d-press 12.0s linear infinite; } .mkc-d .mkc-tap { animation: mkc-d-tap 12.0s linear infinite; }
+        @keyframes mkc-d-b1 { 0.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 3.333% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 6.25% { opacity: 1; transform: translateY(0) scale(1); } 91.667% { opacity: 1; transform: translateY(0) scale(1); } 95.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 100.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } }
+        @keyframes mkc-d-c1 { 0.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 22.5% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 25.417% { opacity: 1; transform: translateY(0) scale(1); } 91.667% { opacity: 1; transform: translateY(0) scale(1); } 95.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 100.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } }
+        @keyframes mkc-d-b2 { 0.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 32.5% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 35.417% { opacity: 1; transform: translateY(0) scale(1); } 91.667% { opacity: 1; transform: translateY(0) scale(1); } 95.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 100.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } }
+        @keyframes mkc-d-c2 { 0.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 48.333% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 51.25% { opacity: 1; transform: translateY(0) scale(1); } 91.667% { opacity: 1; transform: translateY(0) scale(1); } 95.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } 100.0% { opacity: 0; transform: translateY(0.9em) scale(0.96); } }
+        @keyframes mkc-d-scroll { 0.0% { transform: translateY(0); } 32.083% { transform: translateY(0); } 35.833% { transform: translateY(-2.35em); } 47.917% { transform: translateY(-2.35em); } 51.667% { transform: translateY(-4.95em); } 95.417% { transform: translateY(-4.95em); } 95.833% { transform: translateY(0); } 100.0% { transform: translateY(0); } }
+        @keyframes mkc-d-tap { 0.0% { opacity: 0; transform: scale(1.7); } 14.167% { opacity: 0; transform: scale(1.7); } 17.083% { opacity: 1; transform: scale(1); } 18.75% { opacity: 1; transform: scale(0.82); } 21.667% { opacity: 0; transform: scale(1.5); } 100.0% { opacity: 0; transform: scale(1.5); } }
+        @keyframes mkc-d-press { 0.0% { transform: scale(1); background: #fff; } 17.083% { transform: scale(1); background: #fff; } 18.75% { transform: scale(0.95); background: #e6e4ea; } 20.833% { transform: scale(1); background: #fff; } 100.0% { transform: scale(1); background: #fff; } }
+      </style>
+      <!-- ====================== עד כאן ====================== -->
+
+    </div>
+  </body>
+</html>

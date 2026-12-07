@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mikee — כרטיס תגובה אוטומטית (דף הדגמה)</title>
+    <style>
+      /* דף ההדגמה בלבד. את החלק הזה לא מעתיקים לאתר. */
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fdfbf9; }
+      .demo-wrap { width: min(92vw, 360px); }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrap">
+
+      <!-- ====================== להעתיק מכאן ====================== -->
+      <div class="mkc mkc-c" role="img" aria-label="הדגמה: מישהו מגיב 'אני' לפוסט ומקבל תשובה אוטומטית בתגובות">
+        <div class="mkc-in">
+          <span class="mkc-tag">להגיב</span>
+          <h3 class="mkc-h">כותבים 'אני'. התשובה כבר שם.</h3>
+          <p class="mkc-p">כל מי שמגיב את המילה מקבל תשובה בתגובות והודעה בפרטי, בלי שנגעתם בטלפון.</p>
+          <div class="mkc-box">
+            <div class="mkc-th">
+              <div class="mkc-r"><span class="mkc-av" style="background:#d98a5f">ד</span><div class="mkc-m"><b class="mkc-ltr">daniel.example</b><i>2 ש׳</i><span>אני</span></div></div>
+              <div class="mkc-r sub"><span class="mkc-av">ע</span><div class="mkc-m"><b class="mkc-ltr">your.business</b><i>יוצר</i><span>שלחתי לך בפרטי 🔥</span></div></div>
+              <div class="mkc-r mkc-n1"><span class="mkc-av" style="background:#6f8fd9">נ</span><div class="mkc-m"><b class="mkc-ltr">noa.example</b><i>עכשיו</i><span>אני</span></div></div>
+              <div class="mkc-r sub mkc-n2"><span class="mkc-av">ע</span><div class="mkc-m"><b class="mkc-ltr">your.business</b><i>יוצר</i><span class="mkc-auto">אוטומטי</span><span>שלחתי לך בפרטי 🔥</span></div></div>
+            </div>
+            <div class="mkc-bar"><span class="mkc-av">נ</span><div class="mkc-f"><span class="mkc-ph">הוספת תגובה…</span><span class="mkc-ty"><u>א</u><u>נ</u><u>י</u><span class="mkc-ca"></span></span><span class="mkc-go">פרסום</span></div></div>
+          </div>
+        </div>
+      </div>
+      <style>
+        .mkc { position: relative; width: 100%; aspect-ratio: 360 / 480; container-type: inline-size; overflow: hidden; border-radius: 28px; direction: rtl; text-align: right;
+          font-family: "Heebo Variable", "Heebo", "Inter Variable", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #141413; line-height: 1.5; -webkit-font-smoothing: antialiased; user-select: none; }
+        .mkc *, .mkc *::before, .mkc *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        .mkc-in { position: absolute; inset: 0; padding: 1.75em; font-size: 4.444cqw; } /* 16px ברוחב 360px; הכול מתכווץ יחד */
+        .mkc-tag { display: inline-block; padding: 0.28em 0.95em; border-radius: 2em; background: #141413; color: #fff; font-size: 0.8em; font-weight: 800; }
+        .mkc-h { margin-top: 0.42em; font-size: 1.86em; line-height: 1.14; font-weight: 900; letter-spacing: 0; }
+        .mkc-p { margin-top: 0.6em; font-size: 0.98em; line-height: 1.5; color: #3a3936; }
+        .mkc-box { position: absolute; left: 1.75em; right: 1.75em; bottom: 1.75em; height: 13.2em; border-radius: 1.25em; background: #fff; overflow: hidden; }
+        .mkc-av { flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+        .mkc-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+        @media (prefers-reduced-motion: reduce) { .mkc *, .mkc *::before, .mkc *::after { animation: none !important; } }
+
+        .mkc-c { background: #cfeed8; }
+        .mkc-c .mkc-th { position: absolute; left: 0.9em; right: 0.9em; top: 0.75em; }
+        .mkc-c .mkc-r { display: flex; align-items: center; gap: 0.55em; height: 2.3em; }
+        .mkc-c .mkc-r.sub { padding-right: 2.35em; }
+        .mkc-c .mkc-r .mkc-av { width: 1.8em; height: 1.8em; font-size: 0.95em; } .mkc-c .mkc-r.sub .mkc-av { width: 1.45em; height: 1.45em; font-size: 0.8em; background: #141413; }
+        .mkc-c .mkc-m { line-height: 1.25; } .mkc-c .mkc-m b { font-size: 0.74em; font-weight: 700; } .mkc-c .mkc-m i { font-style: normal; font-size: 0.7em; color: #8a8882; margin-right: 0.35em; }
+        .mkc-c .mkc-m span { display: block; font-size: 0.9em; }
+        .mkc-c .mkc-auto { display: inline-block !important; margin-right: 0.5em; padding: 0.05em 0.6em; border-radius: 1em; background: #eaf3ab; font-size: 0.66em !important; font-weight: 800; vertical-align: 0.1em; }
+        .mkc-c .mkc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3.1em; border-top: 1px solid #ececea; display: flex; align-items: center; gap: 0.55em; padding: 0 0.9em; }
+        .mkc-c .mkc-bar .mkc-av { width: 1.75em; height: 1.75em; font-size: 0.9em; background: #141413; }
+        .mkc-c .mkc-f { position: relative; flex: 1; height: 2.1em; border-radius: 1.1em; border: 1px solid #dcdbd7; }
+        .mkc-c .mkc-ph, .mkc-c .mkc-ty { position: absolute; right: 0.85em; top: 0.3em; font-size: 0.86em; white-space: nowrap; } .mkc-c .mkc-ph { color: #a09e98; }
+        .mkc-c .mkc-ty u { text-decoration: none; display: inline-block; overflow: hidden; vertical-align: bottom; max-width: 0; }
+        .mkc-c .mkc-ca { display: inline-block; width: 1.5px; height: 1.1em; background: #141413; vertical-align: -0.18em; margin-right: 1px; }
+        .mkc-c .mkc-go { position: absolute; left: 0.85em; top: 0.33em; font-size: 0.82em; font-weight: 800; color: #0d5e61; }
+        /* בלי אנימציה (העדפת "פחות תנועה") רואים את המצב הסופי: התגובה והתשובה האוטומטית */
+        .mkc-c .mkc-n1 { animation: mkc-c-n1 9.0s linear infinite; } .mkc-c .mkc-n2 { animation: mkc-c-n2 9.0s linear infinite; } .mkc-c .mkc-auto { animation: mkc-c-auto 9.0s linear infinite; }
+        .mkc-c .mkc-ph { animation: mkc-c-ph 9.0s steps(1) infinite; } .mkc-c .mkc-ty { opacity: 0; animation: mkc-c-ty 9.0s steps(1) infinite; }
+        .mkc-c .mkc-ty u:nth-child(1) { animation: mkc-c-l1 9.0s steps(1) infinite; } .mkc-c .mkc-ty u:nth-child(2) { animation: mkc-c-l2 9.0s steps(1) infinite; } .mkc-c .mkc-ty u:nth-child(3) { animation: mkc-c-l3 9.0s steps(1) infinite; }
+        .mkc-c .mkc-ca { animation: mkc-c-blink 0.9s steps(1) infinite; } .mkc-c .mkc-go { opacity: 0.35; animation: mkc-c-go 9.0s linear infinite; }
+        @keyframes mkc-c-blink { 50% { opacity: 0; } }
+        @keyframes mkc-c-n1 { 0.0% { opacity: 0; transform: translateY(0.9em); } 27.778% { opacity: 0; transform: translateY(0.9em); } 31.667% { opacity: 1; transform: translateY(0); } 91.111% { opacity: 1; transform: translateY(0); } 95.556% { opacity: 0; transform: translateY(0.9em); } 100.0% { opacity: 0; transform: translateY(0.9em); } }
+        @keyframes mkc-c-n2 { 0.0% { opacity: 0; transform: translateY(0.9em); } 41.111% { opacity: 0; transform: translateY(0.9em); } 45.0% { opacity: 1; transform: translateY(0); } 91.111% { opacity: 1; transform: translateY(0); } 95.556% { opacity: 0; transform: translateY(0.9em); } 100.0% { opacity: 0; transform: translateY(0.9em); } }
+        @keyframes mkc-c-auto { 0.0% { transform: scale(0); opacity: 0; } 45.0% { transform: scale(0); opacity: 0; } 47.778% { transform: scale(1.12); opacity: 1; } 49.444% { transform: scale(1); opacity: 1; } 91.111% { transform: scale(1); opacity: 1; } 95.556% { transform: scale(1); opacity: 0; } 100.0% { transform: scale(1); opacity: 0; } }
+        @keyframes mkc-c-ph { 0.0% { opacity: 1; } 0.001% { opacity: 1; } 10.0% { opacity: 0; } 27.222% { opacity: 1; } 100.0% { opacity: 1; } }
+        @keyframes mkc-c-ty { 0.0% { opacity: 1; } 0.001% { opacity: 1; } 27.222% { opacity: 0; } 100.0% { opacity: 0; } }
+        @keyframes mkc-c-l1 { 0.0% { max-width: 0; } 0.001% { max-width: 0; } 10.0% { max-width: 1em; } 27.222% { max-width: 0; } 100.0% { max-width: 0; } }
+        @keyframes mkc-c-l2 { 0.0% { max-width: 0; } 0.001% { max-width: 0; } 13.889% { max-width: 1em; } 27.222% { max-width: 0; } 100.0% { max-width: 0; } }
+        @keyframes mkc-c-l3 { 0.0% { max-width: 0; } 0.001% { max-width: 0; } 17.778% { max-width: 1em; } 27.222% { max-width: 0; } 100.0% { max-width: 0; } }
+        @keyframes mkc-c-go { 0.0% { opacity: 0.35; transform: scale(1); } 9.444% { opacity: 0.35; transform: scale(1); } 10.556% { opacity: 1; transform: scale(1); } 25.0% { opacity: 1; transform: scale(1); } 26.111% { opacity: 1; transform: scale(0.86); } 27.222% { opacity: 0.35; transform: scale(1); } 100.0% { opacity: 0.35; transform: scale(1); } }
+      </style>
+      <!-- ====================== עד כאן ====================== -->
+
+    </div>
+  </body>
+</html>
