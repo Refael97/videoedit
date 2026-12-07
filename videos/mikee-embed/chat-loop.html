@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mikee — אנימציית צ'אט בלופ (דף הדגמה)</title>
+    <style>
+      /* דף ההדגמה בלבד. את החלק הזה לא מעתיקים לאתר. */
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f0f0e; }
+      .demo-wrap { width: min(92vw, 820px); }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrap">
+
+      <!-- ====================== להעתיק מכאן ====================== -->
+      <div class="mke-chat" data-mke-chat aria-label="הדגמה: מבקשים בצ'אט להעלות סרטון לכל הרשתות ולהגדיר אוטומציה" role="img">
+        <div class="mke-in">
+          <!-- מצב א: מסך פתיחה, מישהו מקליד -->
+          <div class="mke-a">
+            <div class="mke-greet"><svg class="mke-mark" viewBox="-50 -50 100 100" aria-hidden="true"></svg><span>מה מעלים היום?</span></div>
+            <div class="mke-box">
+              <div class="mke-ph">Type / for skills</div>
+              <div class="mke-typed" dir="rtl"></div>
+              <div class="mke-plus">+</div>
+              <div class="mke-tools">
+                <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" /></svg>
+                <svg class="mke-wave" viewBox="0 0 24 24"><path d="M5 10v4M9 6v12M13 9v6M17 4v16M21 10v4" /></svg>
+                <div class="mke-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg></div>
+              </div>
+            </div>
+            <div class="mke-row"><span>Project or folder <i>⌄</i></span><span><b>Fable 5.2</b> <em>Medium</em> &nbsp; <b>Auto</b></span></div>
+          </div>
+
+          <!-- מצב ב: הבקשה נשלחה, רשימת המשימות מתקדמת -->
+          <div class="mke-b">
+            <div class="mke-bubble" dir="rtl">תעלה את <span class="mke-file">ראיון_פודקאסט_‎02.mp4</span> לכל הרשתות - וכל מי שמגיב את המילה 'אני' שלח לו קישור לפרק המלא מהערוץ יוטיוב שלי</div>
+            <div class="mke-card" dir="rtl"></div>
+            <div class="mke-status"><span class="mke-dots"><i></i><i></i><i></i></span><span class="mke-st"></span><span class="mke-sec"></span><span class="mke-chev">›</span></div>
+            <div class="mke-reply" dir="rtl">פורסם באינסטגרם, ביוטיוב, בטיקטוק ובפייסבוק. האוטומציה פעילה: מי שמגיב 'אני' מקבל את הקישור לפרק המלא.</div>
+            <div class="mke-bot">
+              <div class="mke-box2"><span class="mke-plus2">+</span><span class="mke-q">⌘⏎ to queue</span><span class="mke-stop"><i></i></span>
+                <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" /></svg></div>
+              <div class="mke-row2"><b>Fable 5.2</b> <em>Medium</em> &nbsp; <b>Auto</b> <span class="mke-ring"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        .mke-chat { --bg: #1a1a19; --box: #30302e; --line: #3d3d3a; --tx: #f3f2ee; --mut: #9b9a94; --dim: #6f6e69; --or: #d97757; --blue: #6aa6ff;
+          position: relative; width: 100%; aspect-ratio: 760 / 630; container-type: inline-size; overflow: hidden; border-radius: 18px; background: var(--bg); direction: ltr; text-align: left;
+          font-family: "Heebo", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--tx); line-height: 1.5; -webkit-font-smoothing: antialiased; user-select: none; }
+        .mke-chat *, .mke-chat *::before, .mke-chat *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        .mke-chat svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .mke-in { position: absolute; inset: 0; font-size: 2.1cqw; } /* 16px ברוחב 760px; הכול מתכווץ יחד */
+        .mke-a, .mke-b { position: absolute; inset: 0; will-change: opacity, transform; }
+        .mke-b { opacity: 0; }
+
+        .mke-greet { position: absolute; left: 0; right: 0; top: 27%; display: flex; align-items: center; justify-content: center; gap: 0.5em; direction: rtl; font-family: "Frank Ruhl Libre", Georgia, "Times New Roman", serif; font-size: 2.5em; color: #eceae4; }
+        .mke-chat .mke-mark { width: 1.05em; height: 1.05em; color: var(--or); stroke-width: 8.5; }
+        .mke-box { position: absolute; left: 7%; right: 7%; top: 42%; height: 10.4em; border-radius: 1.15em; background: var(--box); border: 1px solid var(--line); }
+        .mke-ph { position: absolute; left: 1.4em; top: 1.15em; font-size: 1.12em; color: var(--dim); }
+        .mke-typed { position: absolute; left: 1.4em; right: 1.4em; top: 1.05em; font-size: 1.12em; line-height: 1.6; text-align: right; }
+        .mke-file { color: var(--blue); }
+        .mke-caret { display: inline-block; width: 1.5px; height: 1.15em; margin: 0 1px; vertical-align: -0.2em; background: var(--tx); animation: mke-blink 1s steps(1) infinite; }
+        .mke-plus { position: absolute; left: 1.1em; bottom: 0.7em; font-size: 1.7em; font-weight: 300; line-height: 1; color: #d6d5cf; }
+        .mke-tools { position: absolute; right: 1.2em; bottom: 0.95em; display: flex; align-items: center; gap: 1em; color: #d6d5cf; }
+        .mke-tools svg { width: 1.45em; height: 1.45em; }
+        .mke-send { position: absolute; right: -0.25em; bottom: -0.3em; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--or); color: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; }
+        .mke-send svg { width: 1.2em; height: 1.2em; stroke-width: 2.4; }
+        .mke-row { position: absolute; left: 9%; right: 9%; top: calc(42% + 11.9em); display: flex; justify-content: space-between; font-size: 1.02em; color: var(--tx); }
+        .mke-row i { font-style: normal; color: var(--mut); } .mke-chat em { font-style: normal; color: var(--mut); } .mke-chat b { font-weight: 500; }
+
+        .mke-bubble { position: absolute; right: 6%; top: 5%; width: 66%; padding: 0.95em 1.25em; border-radius: 1.1em; background: #2b2b29; font-size: 1.06em; line-height: 1.6; text-align: right; }
+        .mke-card { position: absolute; left: 6%; right: 6%; top: 25%; padding: 0.85em 1.2em; border-radius: 0.95em; border: 1px solid #323230; }
+        .mke-task { display: flex; align-items: center; gap: 0.75em; height: 2.35em; font-size: 1.04em; color: var(--dim); white-space: nowrap; }
+        .mke-task.on { color: var(--tx); } .mke-task.done { color: var(--mut); }
+        .mke-ic { position: relative; flex: none; width: 1.15em; height: 1.15em; }
+        .mke-ic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed #6a6964; }
+        .mke-task.on .mke-ic::before { border: 2px solid #5a5955; border-top-color: #e9e8e3; animation: mke-spin 0.9s linear infinite; }
+        .mke-task.done .mke-ic::before { border: 1.5px solid var(--or); background: rgba(217, 119, 87, 0.16); }
+        .mke-task.done .mke-ic::after { content: ""; position: absolute; left: 34%; top: 18%; width: 28%; height: 50%; border: solid var(--or); border-width: 0 1.8px 1.8px 0; transform: rotate(42deg); }
+        .mke-status { position: absolute; left: 7%; top: calc(25% + 14.3em); display: flex; align-items: center; gap: 0.6em; font-size: 1.04em; color: var(--mut); }
+        .mke-status .mke-st { color: var(--tx); } .mke-chev { color: var(--dim); }
+        .mke-dots { display: inline-flex; gap: 0.22em; margin-right: 0.5em; } .mke-dots i { width: 0.26em; height: 0.26em; border-radius: 50%; background: var(--or); animation: mke-dot 1.2s ease-in-out infinite; } .mke-dots i:nth-child(2) { animation-delay: 0.15s; } .mke-dots i:nth-child(3) { animation-delay: 0.3s; }
+        .mke-reply { position: absolute; left: 7%; right: 7%; top: calc(25% + 14.0em); font-size: 1.06em; line-height: 1.6; text-align: right; color: var(--tx); opacity: 0; }
+        .mke-bot { position: absolute; left: 4%; right: 4%; bottom: 3.2%; }
+        .mke-box2 { height: 3.7em; border-radius: 1.05em; background: var(--box); border: 1px solid var(--line); display: flex; align-items: center; gap: 0.9em; padding: 0 1em 0 1.1em; color: #d6d5cf; }
+        .mke-plus2 { font-size: 1.6em; font-weight: 300; line-height: 1; } .mke-q { flex: 1; color: var(--dim); font-size: 1.02em; } .mke-box2 svg { width: 1.4em; height: 1.4em; }
+        .mke-stop { width: 2.25em; height: 2.25em; border-radius: 50%; background: #f1f0ec; display: flex; align-items: center; justify-content: center; } .mke-stop i { width: 0.72em; height: 0.72em; border-radius: 0.14em; background: #1a1a19; }
+        .mke-row2 { margin-top: 0.75em; text-align: right; font-size: 0.98em; padding-right: 0.6em; }
+        .mke-ring { display: inline-block; width: 0.95em; height: 0.95em; margin-left: 0.7em; vertical-align: -0.12em; border-radius: 50%; border: 2px solid #e5484d; }
+        @keyframes mke-blink { 50% { opacity: 0; } } @keyframes mke-spin { to { transform: rotate(360deg); } } @keyframes mke-dot { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .mke-chat * { animation: none !important; } }
+      </style>
+
+      <script>
+        (function () {
+          var DUR = 19.4; // אורך הלופ בשניות
+          var SEG = [["תעלה את ", ""], ["ראיון_פודקאסט_‎02.mp4", "mke-file"], [" לכל הרשתות - וכל מי שמגיב את המילה 'אני' שלח לו קישור לפרק המלא מהערוץ יוטיוב שלי", ""]];
+          var TOTAL = SEG.reduce(function (n, s) { return n + s[0].length; }, 0);
+          var TASKS = [
+            ["לבדוק אילו רשתות מחוברות למייקי", 7.7, "Loading tools"],
+            ["להעלות את ראיון_פודקאסט_‎02.mp4 ולהתאים כיתוב לכל רשת", 9.3, "Uploading media"],
+            ["לפרסם באינסטגרם, ביוטיוב, בטיקטוק ובפייסבוק", 11.0, "Publishing to 4 platforms"],
+            ["למשוך את הקישור לפרק המלא מערוץ היוטיוב", 12.8, "Reading the YouTube channel"],
+            ["להגדיר אוטומציה על המילה 'אני' ולפרסם אותה", 14.0, "Creating the automation"]];
+          var T_DONE = 15.4, T_TYPE0 = 0.9, T_TYPE1 = 5.7, T_SEND = 6.3, T_OUT = 18.6;
+          var RAYS = [[0, 45], [31, 37], [58, 43], [92, 35], [119, 45], [152, 38], [178, 44], [211, 36], [240, 45], [268, 37], [301, 43], [329, 36]];
+          var cl = function (v) { return Math.max(0, Math.min(1, v)); }, seg = function (t, a, b) { return cl((t - a) / (b - a)); }, out = function (k) { return 1 - Math.pow(1 - k, 3); }, lerp = function (a, b, k) { return a + (b - a) * k; };
+          var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+
+          function init(root) {
+            var q = function (s) { return root.querySelector(s); };
+            q(".mke-mark").innerHTML = RAYS.map(function (r) { var a = (r[0] * Math.PI) / 180; return '<line x1="' + (10 * Math.cos(a)).toFixed(1) + '" y1="' + (10 * Math.sin(a)).toFixed(1) + '" x2="' + (r[1] * Math.cos(a)).toFixed(1) + '" y2="' + (r[1] * Math.sin(a)).toFixed(1) + '"/>'; }).join("");
+            q(".mke-card").innerHTML = TASKS.map(function (x) { return '<div class="mke-task"><span class="mke-ic"></span><span>' + esc(x[0]) + "</span></div>"; }).join("");
+            var A = q(".mke-a"), B = q(".mke-b"), typed = q(".mke-typed"), ph = q(".mke-ph"), send = q(".mke-send"), wave = q(".mke-wave"), bubble = q(".mke-bubble"), card = q(".mke-card"), status = q(".mke-status"), st = q(".mke-st"), sec = q(".mke-sec"), reply = q(".mke-reply");
+            var rows = [].slice.call(root.querySelectorAll(".mke-task")), lastN = -1, lastSt = "";
+
+            function draw(t) {
+              t = ((t % DUR) + DUR) % DUR;
+              // הקלדה
+              var n = Math.round(TOTAL * seg(t, T_TYPE0, T_TYPE1));
+              if (n !== lastN) { lastN = n; var left = n, h = ""; SEG.forEach(function (s) { var part = s[0].slice(0, Math.max(0, left)); left -= s[0].length; if (part) h += s[1] ? '<span class="' + s[1] + '">' + esc(part) + "</span>" : esc(part); }); typed.innerHTML = h + '<span class="mke-caret"></span>'; }
+              ph.style.opacity = n ? 0 : 1; send.style.opacity = seg(t, T_TYPE0, T_TYPE0 + 0.3); wave.style.opacity = 1 - seg(t, T_TYPE0, T_TYPE0 + 0.3);
+              send.style.transform = "scale(" + (1 - Math.sin(seg(t, T_SEND - 0.18, T_SEND) * Math.PI) * 0.16) + ")";
+              // מעבר ממצב א למצב ב, ובסוף הלופ חזרה
+              var go = out(seg(t, T_SEND, T_SEND + 0.5)), back = seg(t, T_OUT, T_OUT + 0.45), aIn = out(seg(t, 0, 0.5));
+              A.style.opacity = t < T_SEND ? aIn : 1 - go; A.style.transform = "translateY(" + (t < T_SEND ? lerp(1.2, 0, aIn) : lerp(0, -2.2, go)) + "em)"; A.style.visibility = t < T_SEND + 0.5 ? "visible" : "hidden";
+              B.style.opacity = go * (1 - back); B.style.visibility = t >= T_SEND && t < T_OUT + 0.45 ? "visible" : "hidden";
+              var bk = out(seg(t, T_SEND + 0.05, T_SEND + 0.6)); bubble.style.opacity = bk; bubble.style.transform = "translateY(" + lerp(5, 0, bk) + "em) scale(" + lerp(0.96, 1, bk) + ")";
+              // רשימת המשימות
+              var ck = out(seg(t, 7.0, 7.5)); card.style.opacity = ck; card.style.transform = "translateY(" + lerp(1.2, 0, ck) + "em)";
+              var cur = "";
+              rows.forEach(function (r, i) { var a = TASKS[i][1], b = i < TASKS.length - 1 ? TASKS[i + 1][1] : T_DONE, k = out(seg(t, 7.15 + i * 0.1, 7.6 + i * 0.1));
+                r.style.opacity = k; r.style.transform = "translateX(" + lerp(1.2, 0, k) + "em)";
+                var c = t >= b ? "mke-task done" : t >= a ? "mke-task on" : "mke-task"; if (r.className !== c) r.className = c; if (t >= a && t < b) cur = TASKS[i][2]; });
+              var sOn = seg(t, 7.5, 7.8) * (1 - seg(t, T_DONE, T_DONE + 0.3)); status.style.opacity = sOn;
+              if (cur && cur !== lastSt) { lastSt = cur; st.textContent = cur; } sec.textContent = Math.max(1, Math.floor((t - 7.5) * 1.6)) + "s";
+              var rk = out(seg(t, T_DONE + 0.3, T_DONE + 0.9)); reply.style.opacity = rk; reply.style.transform = "translateY(" + lerp(0.9, 0, rk) + "em)";
+            }
+            var t0 = null, raf = 0, vis = true, held = false, still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            function tick(now) { if (held) { raf = 0; return; } if (t0 === null) t0 = now; draw((now - t0) / 1000); raf = vis ? requestAnimationFrame(tick) : 0; }
+            root.__mkeSeek = function (t) { held = true; draw(t); }; // לבדיקות: עוצר ומציג רגע מסוים בלופ
+            if (still) { draw(T_DONE + 1.5); return; } // מי שביקש פחות תנועה רואה את המצב הסופי, בלי אנימציה
+            if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !raf) { t0 = null; raf = requestAnimationFrame(tick); } }, { threshold: 0.15 }).observe(root); // רץ רק כשהוא על המסך
+            raf = requestAnimationFrame(tick);
+          }
+          [].forEach.call(document.querySelectorAll("[data-mke-chat]"), function (el) { if (!el.__mkeInit) { el.__mkeInit = 1; init(el); } });
+        })();
+      </script>
+      <!-- ====================== עד כאן ====================== -->
+
+    </div>
+  </body>
+</html>
