@@ -56,7 +56,17 @@ def page(title, block):
 
 PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="9.2" r="4.3" fill="rgba(255,255,255,.9)"/><path d="M3.5 22c.9-5.2 4.6-7.4 8.5-7.4s7.6 2.2 8.5 7.4z" fill="rgba(255,255,255,.9)"/></svg>'
 HEART = '<svg class="mkc-hrt" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
-def av(bg, extra=""): return '<i class="mkc-av %s" style="background:%s">%s</i>' % (extra, bg, PERSON)
+import base64, io, os
+from PIL import Image
+def photo(path):
+    """96px square JPEG as a data URI."""
+    im = Image.open(path).convert("RGB"); w, h = im.size; m = min(w, h)
+    im = im.crop(((w - m) // 2, (h - m) // 2, (w - m) // 2 + m, (h - m) // 2 + m)).resize((96, 96), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=82, optimize=True); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+PH = {k: photo("avatars/%s.jpg" % k) for k in ("me", "noa", "daniel") if os.path.exists("avatars/%s.jpg" % k)}
+def av(who, extra=""):
+    if who in PH: return '<i class="mkc-av %s" style="background:#ddd center/cover url(%s)"></i>' % (extra, PH[who])
+    return '<i class="mkc-av %s" style="background:%s">%s</i>' % (extra, who, PERSON)
 
 # ------------------------------------------------------------------ card 1: Instagram comments sheet; someone types "אני", the automatic reply arrives
 D = 9.0; ROW = 3.5
@@ -108,13 +118,13 @@ c_html = """      <div class="mkc mkc-c" role="img" aria-label="הדגמה: מי
           <div class="mkc-box">
             <div class="mkc-grab"></div>
             <div class="mkc-th"><div class="mkc-col">
-              """ + crow("", "daniel.example", "2h", "אני", "linear-gradient(135deg,#f0a35e,#d9603f)") + """
-              """ + crow("", "your.business", "2h", "🔥 שלחתי לך בפרטי", "linear-gradient(135deg,#3a3f47,#15181c)", sub=True, author=True) + """
-              """ + crow("mkc-n1", "noa.example", "now", "אני", "linear-gradient(135deg,#7aa2f0,#5b63d6)") + """
-              """ + crow("mkc-n2", "your.business", "now", "🔥 שלחתי לך בפרטי", "linear-gradient(135deg,#3a3f47,#15181c)", sub=True, author=True) + """
+              """ + crow("", "daniel.example", "2h", "אני", "daniel") + """
+              """ + crow("", "refaelleviii", "2h", "🔥 שלחתי לך בפרטי", "me", sub=True, author=True) + """
+              """ + crow("mkc-n1", "noa.example", "now", "אני", "noa") + """
+              """ + crow("mkc-n2", "refaelleviii", "now", "🔥 שלחתי לך בפרטי", "me", sub=True, author=True) + """
             </div></div>
             <div class="mkc-emo"><span>❤️</span><span>🙌</span><span>🔥</span><span>👏</span><span>😢</span><span>😍</span><span>😮</span><span>😂</span></div>
-            <div class="mkc-bar">""" + av("linear-gradient(135deg,#7aa2f0,#5b63d6)") + """<div class="mkc-f"><span class="mkc-ph">Add a comment…</span><span class="mkc-ty"><u>א</u><u>נ</u><u>י</u><span class="mkc-ca"></span></span><span class="mkc-go"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+            <div class="mkc-bar">""" + av("noa") + """<div class="mkc-f"><span class="mkc-ph">Add a comment…</span><span class="mkc-ty"><u>א</u><u>נ</u><u>י</u><span class="mkc-ca"></span></span><span class="mkc-go"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
           </div>
         </div>
       </div>
@@ -156,7 +166,7 @@ d_css += "        " + "\n        ".join([
     kf("mkc-d-tap", D2, [(1.7, "opacity: 0; transform: scale(1.7);"), (2.05, "opacity: 1; transform: scale(1);"), (2.25, "opacity: 1; transform: scale(0.82);"), (2.6, "opacity: 0; transform: scale(1.5);")]),
     kf("mkc-d-press", D2, [(2.05, "transform: scale(1); background: #fff;"), (2.25, "transform: scale(0.95); background: #dddde2;"), (2.5, "transform: scale(1); background: #fff;")]),
 ]) + "\n"
-NOA = "linear-gradient(135deg,#7aa2f0,#5b63d6)"
+NOA = "noa"
 d_html = """      <div class="mkc mkc-d" role="img" aria-label="הדגמה: הודעה פרטית באינסטגרם עם כפתור, לחיצה אחת, המדריך נשלח והלקוח מודה">
         <div class="mkc-in">
           <span class="mkc-tag">לשלוח</span>
