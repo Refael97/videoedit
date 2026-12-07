@@ -118,9 +118,9 @@ c_html = """      <div class="mkc mkc-c" role="img" aria-label="הדגמה: מי
           <div class="mkc-box">
             <div class="mkc-grab"></div>
             <div class="mkc-th"><div class="mkc-col">
-              """ + crow("", "daniel.example", "2h", "אני", "daniel") + """
+              """ + crow("", "daniel.cohen", "2h", "אני", "daniel") + """
               """ + crow("", "refaelleviii", "2h", "🔥 שלחתי לך בפרטי", "me", sub=True, author=True) + """
-              """ + crow("mkc-n1", "noa.example", "now", "אני", "noa") + """
+              """ + crow("mkc-n1", "noa.levi", "now", "אני", "noa") + """
               """ + crow("mkc-n2", "refaelleviii", "now", "🔥 שלחתי לך בפרטי", "me", sub=True, author=True) + """
             </div></div>
             <div class="mkc-emo"><span>❤️</span><span>🙌</span><span>🔥</span><span>👏</span><span>😢</span><span>😍</span><span>😮</span><span>😂</span></div>
@@ -173,7 +173,7 @@ d_html = """      <div class="mkc mkc-d" role="img" aria-label="הדגמה: הו
           <h3 class="mkc-h">לחיצה אחת. המדריך אצלו.</h3>
           <p class="mkc-p">הודעה פרטית עם כפתור. ברגע שלוחצים, הקישור נשלח.</p>
           <div class="mkc-box">
-            <div class="mkc-hd">""" + IC("M15 5l-7 7 7 7") + '<span class="mkc-ring">' + av(NOA) + '</span><div class="mkc-nm"><b>Noa Example</b><span>noa.example</span></div>' + IC("M6.5 4h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 6a2 2 0 0 1 2-2z") + IC("M4 4h7l9 9-7 7-9-9zM8 8h.01") + """</div>
+            <div class="mkc-hd">""" + IC("M15 5l-7 7 7 7") + '<span class="mkc-ring">' + av(NOA) + '</span><div class="mkc-nm"><b>Noa Levi</b><span>noa.levi</span></div>' + IC("M6.5 4h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 6a2 2 0 0 1 2-2z") + IC("M4 4h7l9 9-7 7-9-9zM8 8h.01") + """</div>
             <div class="mkc-chat"><div class="mkc-col">
               <div class="mkc-b mkc-b1"><span>ראיתי שכתבת 'אני' 🙌 המדריך המלא מחכה לך.</span><div class="mkc-btn">שלח את המדריך<i class="mkc-tap"></i></div></div>
               <div class="mkc-u mkc-c1">""" + av(NOA) + """<span>שלח את המדריך</span></div>
