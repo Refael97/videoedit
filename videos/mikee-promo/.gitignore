@@ -1,0 +1,6 @@
+assets/raw/
+renders/
+assets/video/*/
+node_modules/
+frames/
+example/
