@@ -179,7 +179,7 @@ function scene(t) {
     caret.position.set(x, 0.98 * (1 - gone), 0.2); caret.scale.set(1, Math.max(0.001, (1 - gone) * blink), 1); caret.visible = gone < 1; }
   { const k = seg(t, DOT_T, DOT_T + 0.75), s = spring(k); dot.visible = k > 0; dot.position.copy(dotPos); dot.position.y = lerp(dotPos.y - 0.55, dotPos.y, outCubic(k)) + Math.sin(k * Math.PI) * 0.35; dot.scale.setScalar(Math.max(0.001, s)); }
   // the bubble rises in, types the prompt, the send button is pressed
-  { const k = seg(t, 2.55, 3.3), e = outCubic(k); bubble.visible = k > 0; const away = inOut(seg(t, 4.55, 5.5)); bubble.position.set(BUB.x, lerp(-1.2, BUB.y, e) + Math.sin(t * 1.3) * 0.03 * e + away * 4.2, BUB.z - away * 3); bubble.rotation.set(lerp(0.5, 0, e), lerp(-0.35, -0.12, e), 0); bubble.scale.setScalar(lerp(0.7, 1, outBack(k)));
+  { const k = seg(t, 2.55, 3.3), e = outCubic(k); bubble.visible = k > 0; const away = inOut(seg(t, 4.55, 5.5)); bubble.position.set(BUB.x, lerp(-1.2, BUB.y, e) + Math.sin(t * 1.3) * 0.03 * e + away * 6.8, BUB.z - away * 4.5); bubble.visible = bubble.visible && away < 0.999; bubble.rotation.set(lerp(0.5, 0, e), lerp(-0.35, -0.12, e), 0); bubble.scale.setScalar(lerp(0.7, 1, outBack(k)));
     const pk = seg(Math.floor(t * 60 + 1e-6) / 60, PR0, PR1); if (pk !== bubble.userData.pk) { drawPrompt(pk); bubble.userData.pk = pk; }
     const p = seg(t, PRESS, PRESS + 0.08) - seg(t, PRESS + 0.1, PRESS + 0.3); send.position.z = 0.12 - 0.1 * p; send.scale.setScalar(1 - 0.12 * p + 0.1 * Math.sin(seg(t, PRESS + 0.1, PRESS + 0.45) * Math.PI) * (t > PRESS + 0.1 ? 1 : 0)); }
   // the file shoots out of the bubble toward the camera and down, then splits into the six tiles
